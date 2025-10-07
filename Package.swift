@@ -26,7 +26,10 @@ let package = Package(
             ],
             path: "OmiseSDK",
             exclude: ["Info.plist"],
-            resources: [.process("Resources")]
+            resources: [.process("Resources")],
+            swiftSettings: [
+                .unsafeFlags(["-no-verify-emitted-module-interface"], .when(configuration: .release))
+            ]
         )
     ]
 )
